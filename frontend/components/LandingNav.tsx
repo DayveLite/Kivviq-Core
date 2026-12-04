@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 export function LandingNav() {
@@ -9,24 +10,28 @@ export function LandingNav() {
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', fn)
+    fn()
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
   return (
     <nav
-      className={`
-        fixed top-0 left-0 right-0 z-50 transition-all duration-200
-        ${scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled
           ? 'bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm'
           : 'bg-transparent'
-        }
-      `}
+      }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-bold text-xl tracking-tight text-white">
-            Kivviq
-          </span>
+        <Link href="/" aria-label="Kivviq home" className="flex items-center">
+          <Image
+            src={scrolled ? '/kivviq-logo.svg' : '/kivviq-logo-dark.svg'}
+            alt="Kivviq"
+            width={156}
+            height={39}
+            priority
+            className="h-9 w-auto"
+          />
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -38,10 +43,11 @@ export function LandingNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`
-                text-sm transition-colors duration-150
-                ${scrolled ? 'text-slate-500 hover:text-slate-900' : 'text-white/60 hover:text-white'}
-              `}
+              className={`text-sm transition-colors duration-150 ${
+                scrolled
+                  ? 'text-slate-500 hover:text-slate-900'
+                  : 'text-white/60 hover:text-white'
+              }`}
             >
               {item.label}
             </Link>
@@ -51,10 +57,11 @@ export function LandingNav() {
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className={`
-              text-sm font-medium transition-colors
-              ${scrolled ? 'text-slate-600 hover:text-slate-900' : 'text-white/70 hover:text-white'}
-            `}
+            className={`text-sm font-medium transition-colors ${
+              scrolled
+                ? 'text-slate-600 hover:text-slate-900'
+                : 'text-white/70 hover:text-white'
+            }`}
           >
             Sign in
           </Link>

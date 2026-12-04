@@ -820,23 +820,21 @@ def run_agent(question: str):
                                 TypeScript, Go, Java and C#
                             </h2>
                             <p className="mb-4 mt-3 text-sm leading-relaxed text-slate-500">
-                                These SDKs live in the{' '}
-                                <a href="https://github.com/DayveLite/Kivviq" className="text-blue-600 hover:text-blue-700">
-                                    Kivviq repository
-                                </a>{' '}
-                                and send the same runs and events to the same dashboard. They are not on
-                                npm, Maven or NuGet yet, so you use them from the source. Only TypeScript
-                                captures model calls automatically; in Go, Java and C# you record a model
-                                call with one line.
+                                The TypeScript SDK is published on npm. Install it with
+                                <code className="mx-1 rounded bg-slate-100 px-1 text-xs font-mono">npm install kivviq</code>.
+                                Go, Java and C# SDKs are also available in the
+                                <a href="https://github.com/DayveLite/Kivviq" className="mx-1 text-blue-600 hover:text-blue-700">
+                                    Kivviq SDK repository
+                                </a>.
+                                All SDKs send runs and events to the same dashboard. TypeScript captures supported
+                                provider calls through its wrappers; Go, Java and C# let you record model calls explicitly.
                             </p>
 
                             <h3 className="mb-1 mt-6 text-sm font-semibold text-slate-900">TypeScript / Node 18+</h3>
                             <Code
                                 language="typescript"
                                 filename="terminal"
-                                code={`cd sdk-typescript && npm install && npm run build
-# then, in your project:
-npm install /path/to/Kivviq/sdk-typescript`}
+                                code={`npm install kivviq`}
                             />
                             <Code
                                 language="typescript"

@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { getToken } from '@/lib/auth'
 
 const navItems = [
   { href: '/overview', label: 'Overview', icon: 'overview' },
@@ -60,8 +62,32 @@ function NavIcon({ name }: { name: string }) {
   )
 }
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://kivviq.ethiodeploy.app'
+    : 'http://localhost:8000')
+
 export function Sidebar() {
   const pathname = usePathname()
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    const token = getToken()
+    if (!token) return
+
+    fetch(API_URL + '/api/v1/admin/me', {
+      headers: { Authorization: 'Bearer ' + token },
+      cache: 'no-store',
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setIsAdmin(data?.is_admin === true))
+      .catch(() => setIsAdmin(false))
+  }, [])
+
+  const visibleNavItems = isAdmin
+    ? [...navItems, { href: '/admin', label: 'Admin', icon: 'settings' as const }]
+    : navItems
 
   const isActive = (href: string) =>
     href === '/overview'
@@ -73,7 +99,7 @@ export function Sidebar() {
       {/* Desktop sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white md:flex">
         <nav className="flex-1 space-y-1 p-4 pt-6">
-          {navItems.map((item) => {
+          {visibleNavItems.map((item) => {
             const active = isActive(item.href)
 
             return (

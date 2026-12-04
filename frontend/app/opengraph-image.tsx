@@ -26,13 +26,12 @@ export default function OpenGraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', width: '100%', position: 'relative' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <svg width="58" height="58" viewBox="0 0 128 128">
-              <rect width="128" height="128" rx="28" fill="#111827" />
-              <path d="M39 25 V103 M39 64 L91 29 M39 64 L91 99" fill="none" stroke="#60A5FA" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="39" cy="25" r="8" fill="#F8FAFC" />
-              <circle cx="91" cy="29" r="8" fill="#2563EB" />
-              <circle cx="91" cy="99" r="8" fill="#2563EB" />
-            </svg>
+            <img
+              src="https://kivviq.vercel.app/kivviq-icon.png"
+              width="58"
+              height="58"
+              style={{ borderRadius: 13 }}
+            />
             <span style={{ fontSize: 42, fontWeight: 700, letterSpacing: -2 }}>kivviq</span>
             <span style={{ marginLeft: 8, color: '#93C5FD', fontSize: 15, letterSpacing: 2, fontWeight: 600 }}>AI AGENT OBSERVABILITY</span>
           </div>

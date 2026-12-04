@@ -7,7 +7,10 @@ import type { RunListResponse, RunDetail } from './types'
 import { getToken } from './auth'
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://kivviq.ethiodeploy.app'
+    : 'http://localhost:8000')
 
 export interface APIKey {
   id: string

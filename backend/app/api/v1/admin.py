@@ -57,3 +57,9 @@ def list_users(
     rows = db.execute(_USERS_SQL, {"limit": max(1, min(limit, 1000))}).mappings().all()
     users = [dict(r) for r in rows]
     return {"total": len(users), "users": users}
+
+
+@router.get("/me")
+def admin_status(_admin: User = Depends(require_admin)):
+    """Confirm that the authenticated account is allowed to use the admin UI."""
+    return {"is_admin": True}
